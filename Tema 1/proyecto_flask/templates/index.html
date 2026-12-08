@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicación web de Firma y Verificación</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            max-width: 600px;
+        }
+
+        .left-side {
+            flex: 1;
+        }
+
+        .right-side {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            justify-content: flex-start;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        .result-box {
+            padding: 15px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+            min-height: 50px;
+            font-weight: bold;
+        }
+
+        .valido {
+            color: #155724;
+        }
+
+        .alterado {
+            color: #721c24;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Aplicación web de Firma y Verificación de Documento</h1>
+
+    <form method="POST" class="container">
+        
+        <div class="left-side">
+            <label for="nombre_archivo">Nombre del Archivo:</label>
+            <input 
+                type="text" 
+                id="nombre_archivo" 
+                name="nombre_archivo" 
+                value="{{ nombre_archivo }}" 
+                placeholder="Ej. sombrero.jpg"
+                required
+            >
+
+            <div class="result-box {{ tipo_estado if tipo_estado else '' }}">
+                {% if estado_documento %}
+                    {{ estado_documento }}
+                {% else %}
+                    Estado del documento
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="right-side">
+            <button type="submit" name="accion" value="firmar">Firmar Documento</button>
+            <button type="submit" name="accion" value="verificar">Verificar Documento</button>
+        </div>
+
+    </form>
+
+</body>
+</html>
