@@ -1,4 +1,4 @@
-mensaje_encriptadro=input("Dame el mensaje a enripar: ").lower()
+mensaje_encriptadro=input("Dame el mensaje a desencriptar: ").lower()
 alfabeto="abcdefghijklmnñopqrstuvwxyz"
 criptoanalisis=""
 for posicion in range(len(alfabeto)):
